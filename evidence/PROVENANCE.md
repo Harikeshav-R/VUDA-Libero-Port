@@ -6,6 +6,7 @@
 | --- | --- |
 | [Sanitized Ascend summary](public/ascend-inventory.md) | Derived from user-supplied OSC inventory for job 8374257 and later pasted toolchain output. The assistant did not execute remote commands. Private identifiers and unrelated host details are withheld. Documents temporary testbed while awaiting EPFL host lab GPU access. |
 | [Sanitized EXP-002 probe results](public/exp002-probe-results.md) | Sanitized empirical benchmark and correctness results from native probe execution under Slurm job 8374921 on OSC Ascend (A100-PCIE-40GB). |
+| [Sanitized EXP-003 profile results](public/exp003-profile-results.md) | Sanitized Nsight Systems hardware timeline profiling results from Slurm job 8375678 with `--gres=nsight` on OSC Ascend (A100-PCIE-40GB), isolating TSG preemption. |
 | [Technical plan derivative](../research/reference/VUDA_OPENGL_LIBERO_PLAN.md) | Public derivative of the original historical source-based analysis, retaining citations S1–S23. Not an executed port. |
 | [Session notes derivative](../research/reference/VUDA_SESSION_NOTES.md) | Public derivative preserving mentor requirements, interpretation corrections, and historical verification limits. Private screenshots are omitted. |
 | [Export plan derivative](../research/reference/SAVE_RESEARCH_ARTIFACTS_PLAN.md) | Public derivative of the historical export procedure; workstation/staging paths are redacted. Its completion claims and original checksums refer to the private original bundle. |
@@ -22,6 +23,7 @@ These paths are retained in the original working directory but ignored by Git:
 - `evidence/osc/ascend/8374257/osc-system-info-ascend-8374257.txt`: original remote inventory, moved without changing bytes.
 - `evidence/osc/ascend/8374257/toolchain-followup.txt`: labeled transcription of later user-pasted commands/output, with module separators and blank lines normalized.
 - `evidence/osc/ascend/8374921/vuda_exp002_8374921.log`: raw uncommitted execution log of native probe EXP-002 on Ascend compute node `a0131`.
+- `evidence/osc/ascend/8375678/`: raw uncommitted Nsight Systems profile artifacts (`.nsys-rep`, `.sqlite`, text summaries, and execution log) for EXP-003 on Ascend compute node `a0165`.
 - `evidence/reference/module6_assignment_cnn_intro.ipynb`: unchanged copy of the supplied coursework notebook, retained only as setup reference. No coursework or grading cells were executed.
 - `evidence/SHA256SUMS`: original local preservation manifest covering thirteen private/original artifacts and the active collector.
 

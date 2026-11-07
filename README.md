@@ -4,7 +4,7 @@ Research into simultaneous native EGL/OpenGL rendering and CUDA model computatio
 
 **Target Environment:** The permanent research environment and host lab for this project is **EPFL**. All exploration, allocations, and preliminary setup on Ohio Supercomputer Center (OSC) clusters (Ascend, Cardinal, Pitzer) are strictly **temporary preliminary testbeds** while awaiting EPFL GPU access.
 
-**Current state:** Gates 1, 2, and 3 Passed. Native C++/CUDA/EGL benchmark probe (`src/probe/vuda_native_probe`) executed on an NVIDIA A100-PCIE-40GB under Slurm job `8374921`. Empirically verified rendering correctness, compute correctness, and zero-copy CUDA-OpenGL renderbuffer mapping. Quantified a 6.7× serialization penalty under serial context switching and a 2.5× throughput speedup under multi-threaded concurrent submission, while demonstrating standard driver TSG time-slicing.
+**Current state:** Gates 1, 2, 3, and 4 Passed; Gate 6 Partially Verified. Native C++/CUDA/EGL benchmark and profiling probes (`src/probe/vuda_native_probe`) executed on an NVIDIA A100-PCIE-40GB under Slurm jobs `8374921` (`EXP-002`) and `8375678` (`EXP-003`). Microsecond Nsight Systems hardware traces confirm that standard drivers serialize OpenGL and CUDA via engine preemption (~18× `glClear` duration inflation), proving the necessity of TSG unification or spatial partitioning controls. Zero-copy CUDA-OpenGL renderbuffer mapping was also verified without host roundtrips.
 
 ## Start here
 
@@ -28,6 +28,7 @@ evidence/
   public/
     ascend-inventory.md
     exp002-probe-results.md
+    exp003-profile-results.md
 src/
   probe/
     CMakeLists.txt
@@ -63,6 +64,13 @@ Under Slurm job `8374921` on the OSC Ascend temporary testbed (node `NODE_A`, NV
 - **Driver TSG Time-Slicing:** Concurrent wall-clock time was 0.372× of the theoretical unswitched sum (34.31 ms), proving that standard driver scheduling time-slices graphics and compute via separate TSGs rather than sharing SMs spatially.
 
 Detailed findings are documented in [the sanitized EXP-002 results](evidence/public/exp002-probe-results.md).
+
+Under Slurm job `8375678` with `--gres=nsight`, hardware timeline profiling (`EXP-003`) captured microsecond execution traces with NVIDIA Nsight Systems `2024.7.1.84`:
+- **Hardware Preemption Fingerprint:** In solo mode, `glClear` executes in ~34 μs. In concurrent mode, `glClear` duration is stretched **18.4×** to ~608 μs.
+- **Encapsulation of Compute Kernels:** The 608 μs `glClear` window encapsulates the 26.6 μs `compute_workload_kernel` execution, proving the GPU graphics pipeline is preempted and suspended while compute runs.
+- **VUDA Validation:** Validates the core thesis that unmodified Linux drivers enforce time-slicing across graphics and compute via separate TSGs, precluding spatial sharing without TSG parenting or partition controls.
+
+Detailed hardware traces and analysis are documented in [the sanitized EXP-003 profile results](evidence/public/exp003-profile-results.md).
 
 ## Public preservation checks
 

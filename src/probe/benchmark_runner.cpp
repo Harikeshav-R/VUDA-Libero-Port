@@ -1,4 +1,5 @@
 #include "benchmark_runner.h"
+#include <nvtx3/nvToolsExt.h>
 
 #include <iostream>
 #include <iomanip>
@@ -112,6 +113,7 @@ TimingStats BenchmarkRunner::runSoloRender() {
     }
 
     std::vector<double> latencies_us(config_.iterations);
+    nvtxRangePushA("Solo_EGL_Render");
     auto start_wall = std::chrono::high_resolution_clock::now();
 
     for (int i = 0; i < config_.iterations; ++i) {
@@ -122,6 +124,7 @@ TimingStats BenchmarkRunner::runSoloRender() {
     }
 
     auto end_wall = std::chrono::high_resolution_clock::now();
+    nvtxRangePop();
     double wall_ms = std::chrono::duration<double, std::milli>(end_wall - start_wall).count();
 
     // Verify rendered output at the end of baseline run
@@ -146,6 +149,7 @@ TimingStats BenchmarkRunner::runSoloCompute() {
     }
 
     std::vector<double> latencies_us(config_.iterations);
+    nvtxRangePushA("Solo_CUDA_Compute");
     auto start_wall = std::chrono::high_resolution_clock::now();
 
     for (int i = 0; i < config_.iterations; ++i) {
@@ -157,6 +161,7 @@ TimingStats BenchmarkRunner::runSoloCompute() {
     }
 
     auto end_wall = std::chrono::high_resolution_clock::now();
+    nvtxRangePop();
     double wall_ms = std::chrono::duration<double, std::milli>(end_wall - start_wall).count();
 
     cudaStreamDestroy(stream);
@@ -184,6 +189,7 @@ TimingStats BenchmarkRunner::runSerialInterleaved() {
     }
 
     std::vector<double> latencies_us(config_.iterations);
+    nvtxRangePushA("Serial_Interleaved");
     auto start_wall = std::chrono::high_resolution_clock::now();
 
     for (int i = 0; i < config_.iterations; ++i) {
@@ -196,6 +202,7 @@ TimingStats BenchmarkRunner::runSerialInterleaved() {
     }
 
     auto end_wall = std::chrono::high_resolution_clock::now();
+    nvtxRangePop();
     double wall_ms = std::chrono::duration<double, std::milli>(end_wall - start_wall).count();
 
     cudaStreamDestroy(stream);
@@ -219,6 +226,7 @@ TimingStats BenchmarkRunner::runConcurrentMultiThreaded() {
 
     // Worker 1: Render thread
     auto render_worker = [&]() {
+        nvtxRangePushA("Worker_EGL_Render");
         // Bind EGL context to this thread
         if (!eglMakeCurrent(renderer_.getDisplay(), EGL_NO_SURFACE, EGL_NO_SURFACE, renderer_.getContext())) {
             std::cerr << "  [RenderWorker] eglMakeCurrent failed in thread!" << std::endl;
@@ -239,10 +247,12 @@ TimingStats BenchmarkRunner::runConcurrentMultiThreaded() {
 
         // Release context
         eglMakeCurrent(renderer_.getDisplay(), EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+        nvtxRangePop();
     };
 
     // Worker 2: Compute thread
     auto compute_worker = [&]() {
+        nvtxRangePushA("Worker_CUDA_Compute");
         cudaSetDevice(config_.target_device);
         cudaStream_t stream = nullptr;
         cudaStreamCreate(&stream);
@@ -261,6 +271,7 @@ TimingStats BenchmarkRunner::runConcurrentMultiThreaded() {
         }
 
         cudaStreamDestroy(stream);
+        nvtxRangePop();
     };
 
     std::thread t1(render_worker);
@@ -271,12 +282,14 @@ TimingStats BenchmarkRunner::runConcurrentMultiThreaded() {
         std::this_thread::yield();
     }
 
+    nvtxRangePushA("Concurrent_Multi_Threaded");
     auto start_wall = std::chrono::high_resolution_clock::now();
     start_flag.store(true);
 
     t1.join();
     t2.join();
     auto end_wall = std::chrono::high_resolution_clock::now();
+    nvtxRangePop();
     double wall_ms = std::chrono::duration<double, std::milli>(end_wall - start_wall).count();
 
     // Rebind context to main thread

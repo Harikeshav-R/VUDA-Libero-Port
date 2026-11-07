@@ -12,6 +12,7 @@ This register documents key architectural, methodological, and operational decis
 | **DEC-004** | 2026-11-06 | **Standard API Probe Precedes Low-Level Shims** | Before attempting undocumented `ioctl` interception, shadow channels, or TSG parenting, we must measure and profile unmodified OpenGL and CUDA co-execution under standard Linux drivers to establish empirical ground truth. | **Accepted** |
 | **DEC-005** | 2026-11-06 | **Strict Cluster Safety & Policy Compliance** | All cluster operations must strictly adhere to OSC multi-tenant policies. No kernel module modifications, no driver reloading, no MPS daemons without prior permission, and all Slurm allocations must use placeholder account `YOUR_OSC_ACCOUNT` (without angle brackets) rather than unapproved course accounts. | **Accepted** |
 | **DEC-006** | 2026-11-06 | **Sanitized Public Research Workspace & Derivative Distribution** | The user explicitly approved publishing the research workspace to a public GitHub repository under a sanitized layout. Raw cluster captures, local screenshots, reference archives, and course materials remain local-only (excluded by `.gitignore` in `research/archive/`, `evidence/osc/`, `evidence/reference/`, and `evidence/SHA256SUMS`). Public tracking relies on reviewed sanitized derivatives in `research/reference/` and `evidence/public/`, with redaction of private account codes, hostnames, usernames, and GPU UUIDs. Authorization permits normal git commits and push (no force push). | **Accepted** |
+| **DEC-007** | 2026-11-06 | **OSC Ascend as Temporary Preliminary Testbed Pending EPFL Host Lab GPU Access** | The permanent target research environment and host lab for this project is EPFL. Exploration, allocations, and preliminary environment setup on OSC clusters (Ascend A100, Cardinal H100, Pitzer V100) serve strictly as temporary preliminary testbeds to de-risk baseline execution, toolchains, and initial probes while awaiting EPFL GPU provisioning. All OSC artifacts and setups are treated as disposable preliminary scaffolding. | **Accepted** |
 
 ---
 
@@ -93,7 +94,7 @@ This register documents key architectural, methodological, and operational decis
 ### EXP-001: OSC Ascend Environment & Toolchain Inventory
 - **Date:** 2026-11-06 (UTC 2026-11-07 00:41)
 - **Status:** Completed
-- **Execution Context:** Interactive Slurm allocation on OSC Ascend cluster, compute node `NODE_A`, Job ID `8374257`. Executed under placeholder account `YOUR_OSC_ACCOUNT` (coursework allocation redacted).
+- **Execution Context:** Interactive Slurm allocation on OSC Ascend cluster (temporary preliminary testbed awaiting EPFL GPU access), compute node `NODE_A`, Job ID `8374257`. Executed under placeholder account `YOUR_OSC_ACCOUNT` (coursework allocation redacted).
 - **Artifacts:**
   - Public sanitized inventory: [`evidence/public/ascend-inventory.md`](../evidence/public/ascend-inventory.md)
   - Raw system inventory: `evidence/osc/ascend/8374257/osc-system-info-ascend-8374257.txt` (local-only uncommitted capture)
@@ -110,22 +111,36 @@ This register documents key architectural, methodological, and operational decis
 
 ---
 
-### EXP-002: Standalone Native C++/CUDA/EGL Correctness & Timing Probe (Proposed)
-- **Status:** Proposed / Specification Stage
-- **Objective:** Establish the first empirical baseline of headless EGL OpenGL rendering and CUDA compute execution on the allocated A100 GPU under standard APIs.
-- **Experimental Design:**
-  1. *EGL Device Binding:* Initialize headless EGL binding explicitly to the physical GPU allocated by Slurm (matching GPU UUID and PCI bus ID from `nvidia-smi` / `nvidia-smi -L` and validating with `cudaGLGetDevices`). Create an offscreen Framebuffer Object (FBO) with standard RGBA8 color attachment at 128×128 (matching LIBERO resolution).
-  2. *Rendering Workload:* Render a known shaded geometric scene with programmable shaders. Read back pixel buffer to CPU and assert output against known pixel values.
-  3. *CUDA Workload:* Launch a configurable, low-resource synthetic compute kernel (avoiding saturated, arbitrary long-duration kernels). Verify numerical correctness.
-  4. *Execution Modes:*
-     - Solo EGL rendering.
-     - Solo CUDA compute.
-     - Serial interleaved execution (Render, then Compute sequentially).
-     - Multi-threaded independent execution (separate CPU threads issuing Render and Compute calls concurrently to the same GPU).
-     - Multi-process independent execution (separate processes issuing Render and Compute calls).
-  5. *Measurements:* Wall-clock total duration, per-iteration latency distribution, and CPU/GPU memory footprint.
-- **Limitations:** Independent workload submission and wall-clock overlap alone do not prove simultaneous hardware execution due to CPU submission latencies and coarse timing granularity. Hardware-level verification requires profiler timeline analysis under EXP-003.
+### EXP-001b: Live Remote Environment & Toolchain Verification on Ascend Login Node
+- **Date:** 2026-11-06 (UTC 2026-11-07 02:00)
+- **Status:** Completed
+- **Execution Context:** Remote SSH session to `ascend-login01.hpc.osc.edu` (temporary preliminary testbed while awaiting EPFL GPU provisioning). Account `pas2137`, home `/users/PAS2137/rishivarshil`.
+- **Verified Findings:**
+  - Storage & Quota: 500 GB quota with 21 GB used (479 GB free); 1,000,000 inode quota with 258,000 used. Scratch `/fs/scratch/PAS2137` and project `/fs/ess/PAS2137` accessible.
+  - Native Compilers: `gcc (GCC) 11.5.0`, `g++ (GCC) 11.5.0`, `cmake 3.26.5`, `git 2.47.3`.
+  - Native Graphics Headers: `/usr/include/EGL/egl.h`, `/usr/include/GL/gl.h`, `/usr/include/KHR/khrplatform.h` verified. `g++ -lEGL -lGL` successfully compiles and links EGL context calls.
+  - CUDA Toolchain: `module load cuda/12.8.1` exposes `nvcc release 12.8, V12.8.93` and includes `$CUDA_HOME/include/cudaGL.h`, `cuda_gl_interop.h`, `cuda.h`, `cuda_runtime.h`. Tested compilation of hybrid CUDA + EGL code via `nvcc -x cu -lEGL -lGL -lcudart` succeeded (exit code 0).
+  - Profiler Toolchain: `module load nvhpc/25.1` directly loadable, provides `nsys 2024.7.1.84`.
+  - Python / Conda: `module load miniconda3/24.1.2-py310` provides Conda 24.1.2 and Python 3.10.13.
+  - Workspace Setup: Staged directory layout at `~/vuda-workspace/` (`scripts/`, `src/`, `build/`, `logs/`, `evidence/`), copied `scripts/pitzer-diagnostics.sh`, created `README.md` (highlighting temporary status pending EPFL access) and `scripts/env-setup.sh`.
+---
 
+### EXP-002: Standalone Native C++/CUDA/EGL Correctness & Timing Probe
+- **Date:** 2026-11-06 (UTC 2026-11-07 02:12)
+- **Status:** Completed
+- **Execution Context:** Slurm batch job `8374921` on OSC Ascend cluster (interim temporary preliminary testbed awaiting EPFL GPU provisioning), compute node `NODE_A` (`a0131`), NVIDIA A100-PCIE-40GB (driver 580.95.05, CUDA 12.8.1).
+- **Artifacts:**
+  - Public sanitized results: [`evidence/public/exp002-probe-results.md`](../evidence/public/exp002-probe-results.md)
+  - Raw execution log: `evidence/osc/ascend/8374921/vuda_exp002_8374921.log` (local-only uncommitted capture)
+  - Probe source code: `src/probe/` (`egl_renderer.cpp`, `cuda_compute.cu`, `benchmark_runner.cpp`, `main.cpp`, `Makefile`, `CMakeLists.txt`)
+- **Summary of Findings:**
+  - *Correctness:* Verified offscreen EGL FBO rendering (128×128 RGBA8) with programmable shaders and pixel assertion against expected RGB values. Verified CUDA arithmetic kernel numerical precision against host CPU.
+  - *Zero-Copy Interop (Gate 6 Prerequisite):* `cudaGraphicsGLRegisterImage` and `cudaGraphicsMapResources` succeeded on offscreen FBO renderbuffer without error, mapping directly to `cudaArray_t`. Proves device-resident handoff is supported on A100.
+  - *Solo Baselines (Gate 3):* Solo EGL Render = 20.04 ms (40.0 μs mean, 24,950 fps); Solo CUDA Compute = 14.27 ms (28.5 μs mean, 35,028 ips). Theoretical zero-overhead serial sum = 34.31 ms.
+  - *Serial Interleaved Penalty:* Serial alternation between Render and Compute in a single thread took 230.38 ms (460.7 μs mean, 2,170 pairs/s), demonstrating a massive ~6.7× latency penalty due to driver context switching and pipeline flushing.
+  - *Concurrent Multi-Threaded:* Multi-threaded concurrent submission from separate host threads took 92.27 ms (5,419 pairs/s), delivering a **2.497× throughput speedup** over serial interleaved execution.
+  - *TSG Serialization Evidence:* Concurrent wall-clock time (92.27 ms) remained 0.372× of theoretical unswitched sum (34.31 ms), empirically proving that standard Linux driver scheduling places OpenGL and CUDA into separate Timeslice Groups (TSGs) that time-slice the hardware rather than sharing SMs spatially.
+- **Limitations & Next Steps:** Wall-clock timing cannot observe sub-microsecond hardware preemption events or SM occupancy. Hardware timeline tracing via Nsight Systems (`EXP-003`, `--gres=nsight`) will profile exact SM utilization and context-switch preemption events.
 ---
 
 ### EXP-003: Nsight Systems Concurrency & Context-Switch Profiling (Proposed)

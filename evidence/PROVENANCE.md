@@ -4,7 +4,8 @@
 
 | Artifact | Origin and interpretation |
 | --- | --- |
-| [Sanitized Ascend summary](public/ascend-inventory.md) | Derived from user-supplied OSC inventory for job 8374257 and later pasted toolchain output. The assistant did not execute remote commands. Private identifiers and unrelated host details are withheld. |
+| [Sanitized Ascend summary](public/ascend-inventory.md) | Derived from user-supplied OSC inventory for job 8374257 and later pasted toolchain output. The assistant did not execute remote commands. Private identifiers and unrelated host details are withheld. Documents temporary testbed while awaiting EPFL host lab GPU access. |
+| [Sanitized EXP-002 probe results](public/exp002-probe-results.md) | Sanitized empirical benchmark and correctness results from native probe execution under Slurm job 8374921 on OSC Ascend (A100-PCIE-40GB). |
 | [Technical plan derivative](../research/reference/VUDA_OPENGL_LIBERO_PLAN.md) | Public derivative of the original historical source-based analysis, retaining citations S1–S23. Not an executed port. |
 | [Session notes derivative](../research/reference/VUDA_SESSION_NOTES.md) | Public derivative preserving mentor requirements, interpretation corrections, and historical verification limits. Private screenshots are omitted. |
 | [Export plan derivative](../research/reference/SAVE_RESEARCH_ARTIFACTS_PLAN.md) | Public derivative of the historical export procedure; workstation/staging paths are redacted. Its completion claims and original checksums refer to the private original bundle. |
@@ -20,6 +21,7 @@ These paths are retained in the original working directory but ignored by Git:
 - `research/archive/2026-11-06/`: original research/export Markdown, original checksum manifest, collector snapshot, three original screenshots, and original export ZIP.
 - `evidence/osc/ascend/8374257/osc-system-info-ascend-8374257.txt`: original remote inventory, moved without changing bytes.
 - `evidence/osc/ascend/8374257/toolchain-followup.txt`: labeled transcription of later user-pasted commands/output, with module separators and blank lines normalized.
+- `evidence/osc/ascend/8374921/vuda_exp002_8374921.log`: raw uncommitted execution log of native probe EXP-002 on Ascend compute node `a0131`.
 - `evidence/reference/module6_assignment_cnn_intro.ipynb`: unchanged copy of the supplied coursework notebook, retained only as setup reference. No coursework or grading cells were executed.
 - `evidence/SHA256SUMS`: original local preservation manifest covering thirteen private/original artifacts and the active collector.
 
@@ -31,8 +33,7 @@ Original archive payloads were checked against all seven hashes in their origina
 
 The raw inventory reports 2026-11-07 00:41 UTC, corresponding to November 6 local time. The later module/toolchain output has no independent timestamp or repeated job identity; its association with job 8374257 comes from conversation context.
 
-The user reports emailing the VUDA authors; no response or source was supplied. No OSC credentials, active remote connection, deployed LIBERO workload, actual policy checkpoint, profiler capture, or GPU workload execution output was supplied. The coursework notebook informed the Slurm request pattern; it is not the research model or workload.
-
+The user reports emailing the VUDA authors; no response or source was supplied. No OSC credentials, active remote connection, deployed LIBERO workload, actual policy checkpoint, profiler capture, or GPU workload execution output was supplied. The coursework notebook informed the Slurm request pattern; it is not the research model or workload. All OSC exploratory work serves as a temporary preliminary testbed while awaiting GPU provisioning at the host lab (EPFL).
 ## Future evidence handling
 
 1. Preserve original captures privately with stable experiment identifiers and explicit execution provenance.

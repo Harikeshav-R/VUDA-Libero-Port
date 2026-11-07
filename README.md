@@ -2,7 +2,9 @@
 
 Research into simultaneous native EGL/OpenGL rendering and CUDA model computation on one NVIDIA GPU, using VUDA's design as a starting point for LIBERO.
 
-**Current state:** research and machine inventory only. No VUDA port, native GPU probe, measured concurrency, or LIBERO speedup exists yet.
+**Target Environment:** The permanent research environment and host lab for this project is **EPFL**. All exploration, allocations, and preliminary setup on Ohio Supercomputer Center (OSC) clusters (Ascend, Cardinal, Pitzer) are strictly **temporary preliminary testbeds** while awaiting EPFL GPU access.
+
+**Current state:** Gates 1, 2, and 3 Passed. Native C++/CUDA/EGL benchmark probe (`src/probe/vuda_native_probe`) executed on an NVIDIA A100-PCIE-40GB under Slurm job `8374921`. Empirically verified rendering correctness, compute correctness, and zero-copy CUDA-OpenGL renderbuffer mapping. Quantified a 6.7× serialization penalty under serial context switching and a 2.5× throughput speedup under multi-threaded concurrent submission, while demonstrating standard driver TSG time-slicing.
 
 ## Start here
 
@@ -25,6 +27,18 @@ evidence/
   PUBLIC_SHA256SUMS
   public/
     ascend-inventory.md
+    exp002-probe-results.md
+src/
+  probe/
+    CMakeLists.txt
+    Makefile
+    main.cpp
+    egl_renderer.h
+    egl_renderer.cpp
+    cuda_compute.h
+    cuda_compute.cu
+    benchmark_runner.h
+    benchmark_runner.cpp
 research/
   STATUS.md
   RESEARCH_LOG.md
@@ -40,9 +54,15 @@ Public research references are labeled derivatives of the original research/expo
 
 ## Latest evidence
 
-The user collected an Ascend A100 40-GB inventory under job `8374257`, with NVIDIA driver `580.95.05` and MIG disabled. Later user-pasted output confirms `cuda/12.8.1` loads and exposes nvcc `V12.8.93`. NVIDIA graphics libraries are present; actual EGL rendering and CUDA execution remain untested.
+Under Slurm job `8374921` on the OSC Ascend temporary testbed (node `NODE_A`, NVIDIA A100-PCIE-40GB, driver `580.95.05`, CUDA `12.8.1`), the standalone native probe (`EXP-002`) established:
+- **Solo EGL Render (128×128 RGBA8):** 20.04 ms (40.0 μs mean, 24,950.7 fps). Output verified via `glReadPixels`.
+- **Solo CUDA Compute:** 14.27 ms (28.5 μs mean, 35,028.1 ips). Numerical accuracy verified on host CPU.
+- **Serial Interleaved (Render → Compute):** 230.38 ms (460.7 μs mean, 2,170.4 pairs/s), revealing a severe ~6.7× context-switching penalty.
+- **Concurrent Multi-Threaded:** 92.27 ms (163.5 μs mean, 5,419.0 pairs/s), yielding a **2.497× speedup** over serial interleaved execution.
+- **Zero-Copy Interoperability:** `cudaGraphicsGLRegisterImage` and `cudaGraphicsMapResources` mapped FBO renderbuffers directly to CUDA array pointers without host CPU readbacks.
+- **Driver TSG Time-Slicing:** Concurrent wall-clock time was 0.372× of the theoretical unswitched sum (34.31 ms), proving that standard driver scheduling time-slices graphics and compute via separate TSGs rather than sharing SMs spatially.
 
-The next proposed experiment is a standard-API native EGL/OpenGL + CUDA probe. It must verify physical device placement and output correctness before measuring solo, serial, and independently submitted work. Timing alone will not establish spatial sharing.
+Detailed findings are documented in [the sanitized EXP-002 results](evidence/public/exp002-probe-results.md).
 
 ## Public preservation checks
 

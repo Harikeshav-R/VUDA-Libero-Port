@@ -1,6 +1,8 @@
 # OSC Cluster Operations Runbook: Ascend, Cardinal, and Pitzer
 
-This runbook documents operational procedures for conducting VUDA-Libero-Port experiments on the Ohio Supercomputer Center (OSC) clusters: **Ascend** (primary Ampere A100 testbed), **Cardinal** (Hopper H100 testbed), and **Pitzer** (Volta V100 legacy comparator).
+This runbook documents operational procedures for conducting VUDA-Libero-Port preliminary experiments on the Ohio Supercomputer Center (OSC) clusters: **Ascend** (primary Ampere A100 testbed), **Cardinal** (Hopper H100 testbed), and **Pitzer** (Volta V100 legacy comparator).
+
+**Host Lab vs. Temporary Cluster Testbed:** The primary target research environment for this project is the host lab at **EPFL**. OSC cluster access (Ascend, Cardinal, Pitzer) serves solely as a **temporary preliminary testbed** while awaiting EPFL GPU provisioning. All cluster environments, toolchain checks, and baseline probes documented herein are preparatory steps to de-risk native OpenGL and CUDA co-execution before porting to the permanent EPFL infrastructure.
 
 ---
 
@@ -170,6 +172,20 @@ Note: Loading an `nvhpc` module (e.g., `nvhpc/25.1`) may alter compiler paths or
 
 **Cross-Cluster Caution:** Do not generalize Ascend module versions (`cuda/12.8.1`, `nvhpc/25.1`) to Cardinal or Pitzer. Always query `module spider` on the target cluster first.
 
+### Python & Conda Environment Setup
+Ascend provides a preconfigured Miniconda module:
+```bash
+# Check and load Miniconda module (Conda 24.1.2, Python 3.10.13)
+module spider miniconda3
+module load miniconda3/24.1.2-py310
+```
+
+### Workspace Environment Setup Helper
+A helper script is provided at `~/vuda-workspace/scripts/env-setup.sh`:
+```bash
+# Source the helper script to load tested CUDA and Miniconda modules
+source ~/vuda-workspace/scripts/env-setup.sh
+```
 ### Verifying Native Graphics Libraries
 Check that system OpenGL and EGL headers and libraries resolve correctly:
 

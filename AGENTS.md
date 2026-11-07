@@ -4,6 +4,8 @@
 
 Investigate whether native EGL/OpenGL rendering and CUDA model computation can execute simultaneously on one NVIDIA GPU, and whether VUDA's mechanism can enable or control that execution for LIBERO. The mentor explicitly requires **spatial sharing**, not merely GPU rendering, same-device placement, or time-sharing. A well-supported negative result is valid.
 
+**Host Lab vs. Temporary Cluster Testbed:** The primary target research environment is the host lab at **EPFL**. Exploration and preliminary setup on Ohio Supercomputer Center (OSC) systems (Ascend, Cardinal, Pitzer) are strictly **temporary preliminary testbeds** while awaiting EPFL GPU access. All OSC tooling, allocations, and baselines serve as disposable or preparatory exploration to de-risk the investigation before migrating to the permanent EPFL infrastructure.
+
 This repository is a research workspace, not a working VUDA implementation. At this handoff, it contains research, raw machine inventory, user-reported toolchain output, and a read-only inventory collector. No native rendering/CUDA probe, simulator integration, scheduler shim, model benchmark, or GPU concurrency result has been produced. The latest request authorized saving and organizing research and writing this guide; it did not authorize remote jobs or implement the previously proposed probe.
 
 ## Start here
@@ -79,8 +81,7 @@ For performance, follow the historical plan's warmup and repeated steady-state m
 
 ## Current target and operational safety
 
-Observed target: Ascend job 8374257, A100-PCIE-40GB, compute capability 8.0, MIG disabled, NVIDIA open driver/GSP 580.95.05. The user later loaded `cuda/12.8.1` and reported nvcc `V12.8.93`. NVIDIA EGL/OpenGL libraries and system C/C++/CMake paths exist, but no compilation or graphics execution has been demonstrated. Read evidence rather than assuming later allocations match.
-
+Observed target: Ascend job 8374257, A100-PCIE-40GB, compute capability 8.0, MIG disabled, NVIDIA open driver/GSP 580.95.05. This OSC Ascend setup is an interim, temporary preliminary testbed utilized while awaiting GPU resource provisioning at the host lab (EPFL). The user later loaded `cuda/12.8.1` and reported nvcc `V12.8.93`. NVIDIA EGL/OpenGL libraries and system C/C++/CMake paths exist, but no compilation or graphics execution has been demonstrated. Read evidence rather than assuming later allocations match.
 Use only the allocated GPU and respect Slurm bindings. CUDA ordinal zero, `SLURM_JOB_GPUS`, EGL enumeration indices, and Linux NVIDIA device minors are not interchangeable. Match UUID or PCI identity; this allocation already shows differing ordinal/minor identifiers.
 
 Run GPU workloads only in an allocated compute-node shell. Verify hostname and allocation identity. A CPU-only OnDemand/Code Server job is not a GPU allocation. Inspect versioned modules before loading; preserve the initial inventory environment. `nvidia-smi`'s CUDA header is driver compatibility information, not the chosen toolkit/runtime.

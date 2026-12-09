@@ -11,6 +11,7 @@ Research into simultaneous native EGL/OpenGL rendering and CUDA model computatio
 - [Current status and next steps](research/STATUS.md)
 - [Research ledger: sources, findings, decisions, questions, experiments](research/RESEARCH_LOG.md)
 - [OSC setup and operating commands](docs/OSC_RUNBOOK.md)
+- [EPFL host lab runbook (pre-arrival draft)](docs/EPFL_RUNBOOK.md) and [unsent permission request](docs/EPFL_PERMISSION_REQUEST.md)
 - [Agent context and working instructions](AGENTS.md)
 - [Gate 5 decision, trace audit, and unsent site inquiry](research/GATE5_ASSESSMENT.md)
 - [Version-specific NVIDIA driver assessment](research/GATE5_DRIVER_ASSESSMENT.md)
@@ -29,6 +30,8 @@ AGENTS.md
 README.md
 docs/
   OSC_RUNBOOK.md
+  EPFL_RUNBOOK.md
+  EPFL_PERMISSION_REQUEST.md
 evidence/
   PROVENANCE.md
   PUBLIC_SHA256SUMS

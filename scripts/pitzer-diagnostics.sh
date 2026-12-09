@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Run inside an allocated OSC GPU compute-node shell (Ascend, Cardinal, or Pitzer).
+# Run inside an allocated OSC GPU compute-node shell (Ascend, Cardinal, or Pitzer),
+# or on a dedicated GPU host without Slurm (for example the EPFL lab server) by
+# setting VUDA_HOST_MODE=standalone explicitly.
 # This collector reads system state. It does not install software, launch
-# GPU workloads, change device settings, or dump the complete environment.
+# GPU workloads, change device settings, run sudo, or dump the complete environment.
 # Redirect or pipe its output to a file when invoking it.
 
-if [[ -z "${SLURM_JOB_ID:-}" ]]; then
-    printf 'No SLURM_JOB_ID is set. Obtain a GPU allocation before running this collector.\n' >&2
+if [[ -z "${SLURM_JOB_ID:-}" && "${VUDA_HOST_MODE:-}" != "standalone" ]]; then
+    printf 'No SLURM_JOB_ID is set. Obtain a GPU allocation, or set VUDA_HOST_MODE=standalone on a dedicated GPU host you are authorized to use.\n' >&2
     exit 2
 fi
 
@@ -30,7 +32,11 @@ run date -u
 run hostname -f
 run uname -a
 run cat /etc/os-release
-run scontrol show job "$SLURM_JOB_ID"
+if [[ -n "${SLURM_JOB_ID:-}" ]]; then
+    run scontrol show job "$SLURM_JOB_ID"
+else
+    printf '\n[standalone mode: no Slurm allocation; VUDA_HOST_MODE=%s]\n' "${VUDA_HOST_MODE:-}"
+fi
 run lscpu
 run nproc
 run free -h
@@ -38,9 +44,9 @@ run taskset -pc "$$"
 run df -hT . /tmp
 
 printf '\n=== Selected environment settings ===\n'
-for key in SLURM_CLUSTER_NAME SLURM_JOB_ID SLURM_JOB_NODELIST SLURM_JOB_GPUS SLURM_STEP_GPUS \
+for key in VUDA_HOST_MODE SLURM_CLUSTER_NAME SLURM_JOB_ID SLURM_JOB_NODELIST SLURM_JOB_GPUS SLURM_STEP_GPUS \
     SLURM_CPUS_PER_TASK SLURM_MEM_PER_NODE SLURM_MEM_PER_CPU \
-    CUDA_VISIBLE_DEVICES NVIDIA_VISIBLE_DEVICES NVIDIA_DRIVER_CAPABILITIES \
+    CUDA_VISIBLE_DEVICES CUDA_DEVICE_ORDER NVIDIA_VISIBLE_DEVICES NVIDIA_DRIVER_CAPABILITIES \
     MUJOCO_GL PYOPENGL_PLATFORM MUJOCO_EGL_DEVICE_ID \
     CUDA_HOME CUDA_PATH CUDA_MPS_PIPE_DIRECTORY CUDA_MPS_ACTIVE_THREAD_PERCENTAGE \
     DISPLAY WAYLAND_DISPLAY VIRTUAL_ENV CONDA_DEFAULT_ENV \
@@ -64,7 +70,7 @@ run module spider cuda
 run module spider nvhpc
 
 printf '\n=== Toolchain, profiler, and graphics-library discovery ===\n'
-for executable in python python3 nvcc nsys ncu apptainer singularity eglinfo glxinfo vulkaninfo; do
+for executable in python python3 nvcc nsys ncu gcc g++ cmake make lspci docker podman apptainer singularity eglinfo glxinfo vulkaninfo; do
     printf '%s: ' "$executable"
     if ! command -v "$executable"; then
         printf '[unavailable]\n'
@@ -77,6 +83,10 @@ run ncu --version
 run apptainer --version
 run singularity --version
 run pkg-config --modversion egl gl
+run gcc --version
+run g++ --version
+run cmake --version
+run make --version
 run ldconfig -p
 
 printf '\n=== Active Python and installed package metadata ===\n'
@@ -111,6 +121,26 @@ for name in (
 PY
 fi
 
+printf '\n=== Host privilege, kernel, and service state (read-only) ===\n'
+run id
+run uname -r
+run cat /proc/cmdline
+run systemd-detect-virt
+run lspci -nn -d 10de:
+run lsmod
+run cat /sys/module/nvidia/version
+run modinfo nvidia
+run dkms status
+run mokutil --sb-state
+run ls -l /dev/nvidia*
+run nvidia-smi --query-compute-apps=pid,process_name,used_memory,gpu_uuid --format=csv
+run nvidia-smi nvlink --status
+run pgrep -a -f nvidia-cuda-mps
+run systemctl is-active nvidia-persistenced nvidia-dcgm dcgm nv-hostengine nvidia-fabricmanager
+run cat /proc/sys/kernel/perf_event_paranoid
+run cat /proc/sys/kernel/yama/ptrace_scope
+run who
+
 printf '\n=== Interpretation limits ===\n'
 printf '%s\n' \
     'This is an inventory, not a rendering, inference, or concurrency test.' \
@@ -119,3 +149,9 @@ printf '%s\n' \
     'Missing distribution metadata does not rule out a source checkout.' \
     'No EGL context was created. Actual rendering vendor and allocated-device matching still require a controlled probe.' \
     'Review hostnames, project identifiers, paths, GPU UUIDs, and process details before sharing publicly.'
+if [[ -z "${SLURM_JOB_ID:-}" ]]; then
+    printf '%s\n' \
+        'Standalone mode: other users may share this host; the compute-apps and who output above is the only evidence of that.' \
+        'Match GPUs by UUID or PCI bus ID. CUDA ordinals depend on CUDA_DEVICE_ORDER; nvidia-smi indices, EGL indices, and /dev/nvidia minors differ.' \
+        'Root availability (id output) is not site approval for driver-level operations; see docs/EPFL_RUNBOOK.md.'
+fi

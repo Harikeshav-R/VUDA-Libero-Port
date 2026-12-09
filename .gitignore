@@ -73,3 +73,9 @@ Testing/
 /evidence/reference/
 /evidence/SHA256SUMS
 skills-lock.json
+
+# EPFL raw captures stay local like OSC captures.
+/evidence/epfl/
+
+# The probe's hand-written Makefile is source, not a generated CMake artifact.
+!/src/probe/Makefile

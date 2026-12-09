@@ -682,6 +682,8 @@ def main() -> int:
 
     env_metadata: Dict[str, object] = {
         "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
+        "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
+        "cuda_device_order": os.environ.get("CUDA_DEVICE_ORDER"),
         "hostname": os.environ.get("HOSTNAME"),
         "exp009_identity_file": identity_file,
         "identity_manifest": identity_manifest,

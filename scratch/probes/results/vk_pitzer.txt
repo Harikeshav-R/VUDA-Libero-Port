@@ -1,0 +1,30 @@
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+HOST p0237.ten.osc.edu ARCH sm_70
+Tesla V100-PCIE-16GB, 580.95.05
+---- 1 gfx alone
+RESULT g1 vk-gfx 1920x1080 iters=200 frames_per_s=1890.8 lat_mean_us=529 lat_max_us=2994
+---- 2 hb spv QF2 alone
+RESULT h2 vk-hb-spv qf=2 q=0 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=448059823
+---- 3 hb cubin QF2 alone
+RESULT h3 vk-hb-cubin qf=2 q=0 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=591390435
+---- 3b hb cubin QF0.q1 alone
+RESULT h3b vk-hb-cubin qf=0 q=1 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=591375353
+---- 4 gfx(QF0.q0) + hb spv QF2.q0 same device
+RESULT s4 vk-hb-spv qf=2 q=0 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=436996457
+RESULT s4 vk-gfx 1920x1080 iters=200 frames_per_s=1620.5 lat_mean_us=617 lat_max_us=3493
+---- 5 gfx(QF0.q0) + hb spv QF0.q1 same device
+RESULT s5 vk-gfx 1920x1080 iters=200 frames_per_s=0.1 lat_mean_us=8000647 lat_max_us=8000647
+RESULT s5 vk-hb-spv qf=0 q=1 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=447988585
+---- 6 gfx(QF0.q0) + hb CUBIN(NVX) QF2.q0 same device
+RESULT s6 vk-hb-cubin qf=2 q=0 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=590782037
+RESULT s6 vk-gfx 1920x1080 iters=200 frames_per_s=1657.4 lat_mean_us=603 lat_max_us=3198
+---- 7 gfx(QF0.q0) + hb CUBIN(NVX) QF0.q1 same device
+RESULT s7 vk-gfx 1920x1080 iters=200 frames_per_s=0.1 lat_mean_us=8000668 lat_max_us=8000668
+RESULT s7 vk-hb-cubin qf=0 q=1 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=591379562
+---- 8 gfx proc + hb spv proc, SEPARATE processes (control)
+RESULT p8g vk-gfx 1920x1080 iters=200 frames_per_s=0.1 lat_mean_us=8001012 lat_max_us=8001012
+RESULT p8h vk-hb-spv qf=2 q=0 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=435384652
+---- 9 gfx proc + hb CUBIN proc, SEPARATE processes (control)
+RESULT p9g vk-gfx 1920x1080 iters=200 frames_per_s=0.1 lat_mean_us=8000565 lat_max_us=8000565
+RESULT p9h vk-hb-cubin qf=2 q=0 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=591470925
+DONE

@@ -1,0 +1,19 @@
+#version 460
+#extension GL_EXT_shader_realtime_clock : require
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+layout(local_size_x = 32) in;
+layout(buffer_reference, std430, buffer_reference_align = 8) buffer U64 { uint64_t v[]; };
+layout(push_constant, std430) uniform PC { uint64_t dur; uint64_t thr; U64 gaps; U64 meta; uint cap; } pc;
+void main() {
+  if (gl_LocalInvocationIndex != 0) return;
+  uint wg = gl_WorkGroupID.x;
+  uint64_t t0 = clockRealtimeEXT(), prev = t0, now = t0, stalled = 0, iters = 0;
+  uint n = 0; uint base = wg * pc.cap;
+  while ((now = clockRealtimeEXT()) - t0 < pc.dur) {
+    uint64_t d = now - prev;
+    if (d > pc.thr) { if (n < pc.cap) pc.gaps.v[base + n] = d; n++; stalled += d; }
+    prev = now; iters++;
+  }
+  pc.meta.v[wg * 4 + 0] = stalled; pc.meta.v[wg * 4 + 1] = now - t0; pc.meta.v[wg * 4 + 2] = iters; pc.meta.v[wg * 4 + 3] = uint64_t(n);
+}

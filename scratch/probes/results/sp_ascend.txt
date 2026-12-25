@@ -1,0 +1,72 @@
+HOST a0008.ten.osc.edu ARCH sm_80
+name, driver_version, compute_mode, pci.bus_id, clocks.max.sm [MHz]
+NVIDIA A100-SXM4-80GB, 580.95.05, Default, 00000000:81:00.0, 1410 MHz
+GL_PCI=81:00.0
+---- baseline hb
+RESULT hb_alone hb gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=142448098
+---- baseline hog
+RESULT hog_alone hog blocks=54/108 launches_per_s=1443.6 lat_med_us=691 lat_p99_us=768 lat_max_us=860
+---- baseline gl
+RESULT gl_alone gl 1920x1080 iters=200 frames_per_s=1347.8 lat_med_us=717 lat_p99_us=885 lat_max_us=5695
+EGL dev 0 drm=/dev/dri/card3 pci=../../../0000:81:00.0 cuda_ord=0 <== SELECTED
+EGL dev 2 drm=/dev/dri/card3 pci=../../../0000:81:00.0 cuda_ord=-1 <== SELECTED
+GL_RENDERER=NVIDIA A100-SXM4-80GB/PCIe/SSE2 GL_VERSION=4.5.0 NVIDIA 580.95.05
+---- B cuda+cuda default
+RESULT B_hog hog blocks=54/108 launches_per_s=323.2 lat_med_us=3093 lat_p99_us=3199 lat_max_us=3204
+RESULT B_hb hb gaps=2584 stalled_frac=0.3257 max_gap_us=1118 median_gap_us=1007 loop_iters=95855072
+---- D cuda hb + gl, separate processes, default
+RESULT D_gl gl 1920x1080 iters=200 frames_per_s=319.6 lat_med_us=3126 lat_p99_us=3235 lat_max_us=7237
+RESULT D_hb hb gaps=2556 stalled_frac=0.3330 max_gap_us=1155 median_gap_us=1040 loop_iters=94963749
+---- F cuda hb + gl, one process
+RESULT F_one gl 1920x1080 iters=200 frames_per_s=319.6 lat_med_us=3126 lat_p99_us=3234 lat_max_us=4927
+RESULT F_one hb gaps=2556 stalled_frac=0.3327 max_gap_us=1157 median_gap_us=1040 loop_iters=95029480
+---- F2 cuda hog + gl, one process
+RESULT F2_one hog blocks=54/108 launches_per_s=588.1 lat_med_us=1700 lat_p99_us=1877 lat_max_us=1905
+RESULT F2_one gl 1920x1080 iters=200 frames_per_s=585.0 lat_med_us=1700 lat_p99_us=1878 lat_max_us=7925
+3878808 nvidia-cuda-mps-control -d
+---- C cuda hb(50%) + cuda hog(50%) MPS
+RESULT C_hb hb gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=142071959
+RESULT C_hog hog blocks=27/54 launches_per_s=1437.4 lat_med_us=692 lat_p99_us=767 lat_max_us=849
+---- E cuda hb(MPS 50%) + gl (not MPS)
+RESULT E_hb hb gaps=2553 stalled_frac=0.3330 max_gap_us=1203 median_gap_us=1041 loop_iters=94885533
+RESULT E_gl gl 1920x1080 iters=200 frames_per_s=319.3 lat_med_us=3127 lat_p99_us=3236 lat_max_us=6767
+---- E2 cuda hog(MPS 50%) + gl (not MPS)
+RESULT E2_gl gl 1920x1080 iters=200 frames_per_s=585.0 lat_med_us=1701 lat_p99_us=1883 lat_max_us=7321
+RESULT E2_hog hog blocks=27/54 launches_per_s=587.7 lat_med_us=1701 lat_p99_us=1878 lat_max_us=1889
+---- E3 gl only while MPS daemon up (does GL still work?)
+RESULT E3_gl gl 1920x1080 iters=200 frames_per_s=1351.0 lat_med_us=717 lat_p99_us=794 lat_max_us=17532
+## MPS log tail
+==> /tmp/mpslog_9197422/control.log <==
+[2026-12-20 14:50:38.023 Control 3878808] NEW CLIENT 3878906 from user 50823: Server already exists
+[2026-12-20 14:50:38.112 Control 3878808] Accepting connection...
+[2026-12-20 14:50:38.112 Control 3878808] User did not send valid credentials
+[2026-12-20 14:50:38.112 Control 3878808] Accepting connection...
+[2026-12-20 14:50:38.112 Control 3878808] NEW CLIENT 3878907 from user 50823: Server already exists
+[2026-12-20 14:50:58.202 Control 3878808] Accepting connection...
+[2026-12-20 14:50:58.202 Control 3878808] User did not send valid credentials
+[2026-12-20 14:50:58.202 Control 3878808] Accepting connection...
+[2026-12-20 14:50:58.202 Control 3878808] NEW CLIENT 3878933 from user 50823: Server already exists
+[2026-12-20 14:51:18.156 Control 3878808] Accepting connection...
+[2026-12-20 14:51:18.156 Control 3878808] NEW UI
+[2026-12-20 14:51:18.156 Control 3878808] Cmd:quit
+[2026-12-20 14:51:18.156 Control 3878808] Try shutting down server 3878818, backoff is disabled
+[2026-12-20 14:51:18.426 Control 3878808] Server 3878818 exited with status 0
+[2026-12-20 14:51:18.427 Control 3878808] Exit with status 0
+
+==> /tmp/mpslog_9197422/server.log <==
+[2026-12-20 14:50:38.113 Server 3878818] Creating worker thread for client {PID: 3878907, Context ID: 0}
+[2026-12-20 14:50:57.992 Server 3878818] Server failed to recevie command with status 806, assuming client {PID: 3878906, Context ID: 1} exit
+[2026-12-20 14:50:57.992 Server 3878818] Client {PID: 3878906, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-12-20 14:50:58.034 Server 3878818] Server failed to recevie command with status 806, assuming client {PID: 3878906, Context ID: 0} exit
+[2026-12-20 14:50:58.034 Server 3878818] Client process 3878906 disconnected
+[2026-12-20 14:50:58.097 Server 3878818] Server failed to recevie command with status 806, assuming client {PID: 3878907, Context ID: 0} exit
+[2026-12-20 14:50:58.097 Server 3878818] Client process 3878907 disconnected
+[2026-12-20 14:50:58.202 Server 3878818] Received new client request for {PID: 3878907, Context ID: 0}
+[2026-12-20 14:50:58.202 Server 3878818] Client {PID: 3878933, Context ID: 0} connected
+[2026-12-20 14:50:58.202 Server 3878818] Creating worker thread for client {PID: 3878933, Context ID: 0}
+[2026-12-20 14:51:18.149 Server 3878818] Server failed to recevie command with status 806, assuming client {PID: 3878933, Context ID: 0} exit
+[2026-12-20 14:51:18.149 Server 3878818] Client process 3878933 disconnected
+[2026-12-20 14:51:18.156 Server 3878818] Server has been notified to shutdown
+[2026-12-20 14:51:18.156 Server 3878818] Waiting for current clients to finish
+[2026-12-20 14:51:18.156 Server 3878818] Exiting
+DONE

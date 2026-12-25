@@ -1,0 +1,13 @@
+NVIDIA A100-PCIE-40GB, 580.95.05
+CUDA dev 0 NVIDIA A100-PCIE-40GB D3D12_CIG(135)=0 rc=0 VULKAN_CIG(138)=0 rc=0
+CUDA driver version 13000
+VK NVIDIA A100-PCIE-40GB
+  VK_NV_external_compute_queue                 no
+  VK_NV_cuda_kernel_launch                     YES
+  VK_NVX_binary_import                         YES
+  VK_KHR_external_semaphore_fd                 YES
+  VK_KHR_external_memory_fd                    YES
+  VK_EXT_buffer_device_address                 YES
+  VK_KHR_buffer_device_address                 YES
+  VK_NV_device_generated_commands_compute      YES
+  all NV*/NVX ext: NV_clip_space_w_scaling NV_compute_shader_derivatives NV_cooperative_matrix NV_cooperative_matrix2 NV_cooperative_vector NV_copy_memory_indirect NV_corner_sampled_image NV_coverage_reduction_mode NV_cuda_kernel_launch NV_dedicated_allocation NV_dedicated_allocation_image_aliasing NV_descriptor_pool_overallocation NV_device_diagnostic_checkpoints NV_device_diagnostics_config NV_device_generated_commands NV_device_generated_commands_compute NV_disk_cache_utils NV_extended_sparse_address_space NV_fill_rectangle NV_fragment_coverage_to_color NV_fragment_shader_barycentric NV_fragment_shading_rate_enums NV_framebuffer_mixed_samples NV_geometry_shader_passthrough NV_inherited_viewport_scissor NV_internal_nvpresent NV_linear_color_attachment NV_low_latency NV_low_latency2 NV_memory_decompression NV_mesh_shader NV_optical_flow NV_present_barrier NV_present_metering NV_raw_access_chains NV_ray_tracing NV_ray_tracing_invocation_reorder NV_representative_fragment_test NV_sample_mask_override_coverage NV_scissor_exclusive NV_shader_atomic_float16_vector NV_shader_image_footprint NV_shader_sm_builtins NV_shader_subgroup_partitioned NV_shading_rate_image NV_viewport_array2 NV_viewport_swizzle NVX_binary_import NVX_image_view_handle NVX_multiview_per_view_attributes

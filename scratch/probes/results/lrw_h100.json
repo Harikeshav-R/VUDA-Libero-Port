@@ -1,0 +1,1685 @@
+[
+ {
+  "config": {
+   "envs": 4,
+   "res": 128,
+   "model": "resnet18",
+   "batch": 4,
+   "duty": 1.0
+  },
+  "env_solo": {
+   "steps_per_s_total": 166.73333333333335,
+   "step_us_mean": 20470.23713561448,
+   "render_call_us_mean": 3341.5992854072592,
+   "render_call_us_p99": 6502.362999999999,
+   "renders_per_step": 1.9978858677871836,
+   "sim_step_us_mean": 3314.6653175241295
+  },
+  "policy_solo": {
+   "infer_us_mean": 826.2111492611383,
+   "infer_per_s": 1209.0666666666666
+  },
+  "env_with_policy": {
+   "steps_per_s_total": 157.13333333333333,
+   "step_us_mean": 21649.459240092277,
+   "render_call_us_mean": 4029.1792852855588,
+   "render_call_us_p99": 7726.52675
+  },
+  "env_with_cpu_spinner": {
+   "steps_per_s_total": 161.53333333333336,
+   "step_us_mean": 21086.113824218875,
+   "render_call_us_mean": 3678.36577632549,
+   "render_call_us_p99": 6779.06325
+  },
+  "clocks": {
+   "env_solo": {
+    "sm_mhz_mean": 1980.0,
+    "sm_mhz_min": 1980.0,
+    "power_w_mean": 132.78600000000003,
+    "n": 60
+   },
+   "env_cpuctl": {
+    "sm_mhz_mean": 1980.0,
+    "sm_mhz_min": 1980.0,
+    "power_w_mean": 133.15183333333326,
+    "n": 60
+   },
+   "pol_solo": {
+    "sm_mhz_mean": 1980.0,
+    "sm_mhz_min": 1980.0,
+    "power_w_mean": 205.35916666666668,
+    "n": 60
+   },
+   "both": {
+    "sm_mhz_mean": 1980.0,
+    "sm_mhz_min": 1980.0,
+    "power_w_mean": 175.36566666666667,
+    "n": 60
+   }
+  },
+  "policy_with_envs": {
+   "infer_us_mean": 1502.6037041194745,
+   "infer_per_s": 665.1333333333333
+  },
+  "derived": {
+   "render_call_inflation_x": 1.2057637499747371,
+   "render_call_p99_inflation_x": 1.1882644432493235,
+   "env_step_inflation_x": 1.0576066655537746,
+   "render_wait_fraction_of_env_step": 0.06345222527249197,
+   "env_throughput_retained": 0.9424230307876847,
+   "policy_slowdown_x": 1.8186679100895922
+  },
+  "sequential_loop_1env": {
+   "cycle_us_mean": 17455.434676691733,
+   "env_step_us_mean": 16315.763421052636,
+   "infer_us_mean": 1139.6712556390987,
+   "env_solo_step_us_mean": 19696.72751073617,
+   "cycles_per_s": 53.2
+  },
+  "raw": {
+   "env_solo": [
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 642,
+     "steps_per_s": 42.8,
+     "step_us": {
+      "n": 642,
+      "mean": 19938.648953271015,
+      "p50": 19771.692,
+      "p95": 24163.73,
+      "p99": 25509.409,
+      "max": 25738.965
+     },
+     "render_call_us": {
+      "n": 1290,
+      "mean": 3099.998389147279,
+      "p50": 3079.262,
+      "p95": 5964.732,
+      "p99": 6483.052,
+      "max": 7751.372
+     },
+     "sim_step_per_envstep_us": {
+      "n": 642,
+      "mean": 3339.452285046728,
+      "p50": 3335.353,
+      "p95": 3458.372,
+      "p99": 3765.791,
+      "max": 5110.075
+     },
+     "renders_per_step_mean": 1.9968847352024923
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 637,
+     "steps_per_s": 42.46666666666667,
+     "step_us": {
+      "n": 637,
+      "mean": 20041.516728414437,
+      "p50": 19913.111,
+      "p95": 24852.591,
+      "p99": 25485.481,
+      "max": 27575.418
+     },
+     "render_call_us": {
+      "n": 1280,
+      "mean": 3203.6935500000022,
+      "p50": 3123.935,
+      "p95": 5992.396,
+      "p99": 6513.168,
+      "max": 7916.552
+     },
+     "sim_step_per_envstep_us": {
+      "n": 637,
+      "mean": 3266.3957095761352,
+      "p50": 3257.824,
+      "p95": 3362.359,
+      "p99": 4026.945,
+      "max": 4624.214
+     },
+     "renders_per_step_mean": 1.9968602825745683
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 609,
+     "steps_per_s": 40.6,
+     "step_us": {
+      "n": 609,
+      "mean": 21030.585663382597,
+      "p50": 20931.03,
+      "p95": 25236.451,
+      "p99": 25643.59,
+      "max": 29020.354
+     },
+     "render_call_us": {
+      "n": 1224,
+      "mean": 3638.148557189546,
+      "p50": 3435.047,
+      "p95": 6011.444,
+      "p99": 6404.507,
+      "max": 10435.231
+     },
+     "sim_step_per_envstep_us": {
+      "n": 609,
+      "mean": 3326.7654663382577,
+      "p50": 3320.913,
+      "p95": 3420.366,
+      "p99": 3807.848,
+      "max": 4582.447
+     },
+     "renders_per_step_mean": 1.9967159277504105
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 613,
+     "steps_per_s": 40.86666666666667,
+     "step_us": {
+      "n": 613,
+      "mean": 20870.197197389873,
+      "p50": 20535.128,
+      "p95": 24906.648,
+      "p99": 25413.577,
+      "max": 26025.72
+     },
+     "render_call_us": {
+      "n": 1232,
+      "mean": 3424.556645292211,
+      "p50": 3243.354,
+      "p95": 6018.046,
+      "p99": 6608.725,
+      "max": 6988.705
+     },
+     "sim_step_per_envstep_us": {
+      "n": 613,
+      "mean": 3326.0478091353966,
+      "p50": 3329.021,
+      "p95": 3436.676,
+      "p99": 3666.348,
+      "max": 4191.175
+     },
+     "renders_per_step_mean": 1.99673735725938
+    }
+   ],
+   "env_cpuctl": [
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 617,
+     "steps_per_s": 41.13333333333333,
+     "step_us": {
+      "n": 617,
+      "mean": 20693.633794165333,
+      "p50": 20529.012,
+      "p95": 25369.442,
+      "p99": 25551.964,
+      "max": 26541.389
+     },
+     "render_call_us": {
+      "n": 1239,
+      "mean": 3582.1541945116965,
+      "p50": 3282.127,
+      "p95": 6226.0,
+      "p99": 7046.824,
+      "max": 8968.446
+     },
+     "sim_step_per_envstep_us": {
+      "n": 617,
+      "mean": 3266.2098038897884,
+      "p50": 3256.235,
+      "p95": 3390.582,
+      "p99": 3716.133,
+      "max": 5153.452
+     },
+     "renders_per_step_mean": 1.9967585089141004
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 604,
+     "steps_per_s": 40.266666666666666,
+     "step_us": {
+      "n": 604,
+      "mean": 21157.085306291418,
+      "p50": 21605.469,
+      "p95": 25363.039,
+      "p99": 25571.341,
+      "max": 26460.6
+     },
+     "render_call_us": {
+      "n": 1214,
+      "mean": 3744.036026359145,
+      "p50": 3440.895,
+      "p95": 6669.04,
+      "p99": 6870.059,
+      "max": 9368.655
+     },
+     "sim_step_per_envstep_us": {
+      "n": 604,
+      "mean": 3293.008043046358,
+      "p50": 3293.74,
+      "p95": 3392.53,
+      "p99": 3793.467,
+      "max": 4597.494
+     },
+     "renders_per_step_mean": 1.9966887417218544
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 591,
+     "steps_per_s": 39.4,
+     "step_us": {
+      "n": 591,
+      "mean": 21576.824150592205,
+      "p50": 22171.931,
+      "p95": 25388.507,
+      "p99": 25624.689,
+      "max": 25759.643
+     },
+     "render_call_us": {
+      "n": 1187,
+      "mean": 3924.3682131423766,
+      "p50": 4068.584,
+      "p95": 6027.659,
+      "p99": 6541.527,
+      "max": 7248.93
+     },
+     "sim_step_per_envstep_us": {
+      "n": 591,
+      "mean": 3315.851079526229,
+      "p50": 3312.135,
+      "p95": 3404.371,
+      "p99": 3812.696,
+      "max": 4709.989
+     },
+     "renders_per_step_mean": 1.996615905245347
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 611,
+     "steps_per_s": 40.733333333333334,
+     "step_us": {
+      "n": 611,
+      "mean": 20916.91204582654,
+      "p50": 20437.425,
+      "p95": 25371.852,
+      "p99": 25620.761,
+      "max": 25939.284
+     },
+     "render_call_us": {
+      "n": 1226,
+      "mean": 3462.904671288741,
+      "p50": 3265.186,
+      "p95": 5971.704,
+      "p99": 6657.843,
+      "max": 7143.686
+     },
+     "sim_step_per_envstep_us": {
+      "n": 611,
+      "mean": 3316.9824762684107,
+      "p50": 3316.328,
+      "p95": 3417.751,
+      "p99": 3641.919,
+      "max": 4220.722
+     },
+     "renders_per_step_mean": 1.9967266775777415
+    },
+    {
+     "role": "spin"
+    }
+   ],
+   "policy_solo": [
+    {
+     "role": "policy",
+     "model": "resnet18",
+     "batch": 4,
+     "duty": 1.0,
+     "infer_us": {
+      "n": 18136,
+      "mean": 826.2111492611383,
+      "p50": 825.0,
+      "p95": 832.292,
+      "p99": 839.891,
+      "max": 3273.854
+     },
+     "infer_per_s": 1209.0666666666666
+    }
+   ],
+   "both": [
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 592,
+     "steps_per_s": 39.46666666666667,
+     "step_us": {
+      "n": 592,
+      "mean": 21513.600983108114,
+      "p50": 20663.569,
+      "p95": 26415.779,
+      "p99": 27431.598,
+      "max": 27831.434
+     },
+     "render_call_us": {
+      "n": 1192,
+      "mean": 3991.785088926171,
+      "p50": 3830.499,
+      "p95": 7433.029,
+      "p99": 7893.046,
+      "max": 8094.266
+     },
+     "sim_step_per_envstep_us": {
+      "n": 592,
+      "mean": 3263.588883445946,
+      "p50": 3262.266,
+      "p95": 3372.035,
+      "p99": 3616.633,
+      "max": 5035.177
+     },
+     "renders_per_step_mean": 2.0
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 608,
+     "steps_per_s": 40.53333333333333,
+     "step_us": {
+      "n": 608,
+      "mean": 21061.283273026333,
+      "p50": 20831.631,
+      "p95": 24863.9,
+      "p99": 27708.475,
+      "max": 31573.512
+     },
+     "render_call_us": {
+      "n": 1222,
+      "mean": 3648.363691489364,
+      "p50": 3339.442,
+      "p95": 6291.835,
+      "p99": 7784.572,
+      "max": 9935.189
+     },
+     "sim_step_per_envstep_us": {
+      "n": 608,
+      "mean": 3315.515375000002,
+      "p50": 3306.345,
+      "p95": 3398.406,
+      "p99": 4076.19,
+      "max": 4988.558
+     },
+     "renders_per_step_mean": 1.9967105263157894
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 572,
+     "steps_per_s": 38.13333333333333,
+     "step_us": {
+      "n": 572,
+      "mean": 22259.813229020976,
+      "p50": 21600.339,
+      "p95": 26894.954,
+      "p99": 27463.329,
+      "max": 34255.335
+     },
+     "render_call_us": {
+      "n": 1151,
+      "mean": 4319.378128583844,
+      "p50": 4131.097,
+      "p95": 7250.487,
+      "p99": 7665.066,
+      "max": 18271.799
+     },
+     "sim_step_per_envstep_us": {
+      "n": 572,
+      "mean": 3308.999861888111,
+      "p50": 3317.162,
+      "p95": 3397.347,
+      "p99": 3487.117,
+      "max": 4487.293
+     },
+     "renders_per_step_mean": 1.9982517482517483
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 585,
+     "steps_per_s": 39.0,
+     "step_us": {
+      "n": 585,
+      "mean": 21763.139475213677,
+      "p50": 20937.414,
+      "p95": 26442.971,
+      "p99": 27428.326,
+      "max": 28329.961
+     },
+     "render_call_us": {
+      "n": 1176,
+      "mean": 4157.190232142858,
+      "p50": 4015.24,
+      "p95": 7064.342,
+      "p99": 7563.423,
+      "max": 15860.462
+     },
+     "sim_step_per_envstep_us": {
+      "n": 585,
+      "mean": 3209.708147008551,
+      "p50": 3210.35,
+      "p95": 3324.09,
+      "p99": 3392.482,
+      "max": 3654.113
+     },
+     "renders_per_step_mean": 1.9965811965811966
+    },
+    {
+     "role": "policy",
+     "model": "resnet18",
+     "batch": 4,
+     "duty": 1.0,
+     "infer_us": {
+      "n": 9977,
+      "mean": 1502.6037041194745,
+      "p50": 908.062,
+      "p95": 3475.704,
+      "p99": 4616.264,
+      "max": 6365.114
+     },
+     "infer_per_s": 665.1333333333333
+    }
+   ],
+   "seq": [
+    {
+     "role": "seq",
+     "model": "resnet18",
+     "batch": 4,
+     "cycle_us": {
+      "n": 798,
+      "mean": 17455.434676691733,
+      "p50": 17324.573,
+      "p95": 18132.203,
+      "p99": 19374.701,
+      "max": 22924.542
+     },
+     "env_step_us": {
+      "n": 798,
+      "mean": 16315.763421052636,
+      "p50": 16183.427,
+      "p95": 17020.655,
+      "p99": 18200.731,
+      "max": 21756.328
+     },
+     "infer_us": {
+      "n": 798,
+      "mean": 1139.6712556390987,
+      "p50": 1132.696,
+      "p95": 1191.877,
+      "p99": 1257.271,
+      "max": 2041.925
+     },
+     "cycles_per_s": 53.2
+    }
+   ]
+  }
+ },
+ {
+  "config": {
+   "envs": 4,
+   "res": 128,
+   "model": "resnet50",
+   "batch": 16,
+   "duty": 1.0
+  },
+  "env_solo": {
+   "steps_per_s_total": 166.73333333333335,
+   "step_us_mean": 20470.23713561448,
+   "render_call_us_mean": 3341.5992854072592,
+   "render_call_us_p99": 6502.362999999999,
+   "renders_per_step": 1.999003984063745,
+   "sim_step_us_mean": 3314.6653175241295
+  },
+  "policy_solo": {
+   "infer_us_mean": 2072.9659019634987,
+   "infer_per_s": 482.1333333333333
+  },
+  "env_with_policy": {
+   "steps_per_s_total": 133.0,
+   "step_us_mean": 25583.140478872716,
+   "render_call_us_mean": 5956.54478740634,
+   "render_call_us_p99": 9990.8985
+  },
+  "env_with_cpu_spinner": {
+   "steps_per_s_total": 161.53333333333336,
+   "step_us_mean": 21086.113824218875,
+   "render_call_us_mean": 3678.36577632549,
+   "render_call_us_p99": 6779.06325
+  },
+  "clocks": {
+   "env_solo": {
+    "sm_mhz_mean": 1980.0,
+    "sm_mhz_min": 1980.0,
+    "power_w_mean": 132.78600000000003,
+    "n": 60
+   },
+   "env_cpuctl": {
+    "sm_mhz_mean": 1980.0,
+    "sm_mhz_min": 1980.0,
+    "power_w_mean": 133.15183333333326,
+    "n": 60
+   },
+   "pol_solo": {
+    "sm_mhz_mean": 1980.0,
+    "sm_mhz_min": 1980.0,
+    "power_w_mean": 297.49999999999994,
+    "n": 60
+   },
+   "both": {
+    "sm_mhz_mean": 1980.0,
+    "sm_mhz_min": 1980.0,
+    "power_w_mean": 236.98199999999997,
+    "n": 60
+   }
+  },
+  "policy_with_envs": {
+   "infer_us_mean": 3303.290417052207,
+   "infer_per_s": 302.6
+  },
+  "derived": {
+   "render_call_inflation_x": 1.782543111443233,
+   "render_call_p99_inflation_x": 1.536502729853747,
+   "env_step_inflation_x": 1.2497725507225668,
+   "render_wait_fraction_of_env_step": 0.20432544162912972,
+   "env_throughput_retained": 0.7976809276289484,
+   "policy_slowdown_x": 1.5935092873082735
+  },
+  "sequential_loop_1env": {
+   "cycle_us_mean": 18576.01472676056,
+   "env_step_us_mean": 16216.845502816877,
+   "infer_us_mean": 2359.169223943663,
+   "env_solo_step_us_mean": 19696.72751073617,
+   "cycles_per_s": 47.333333333333336
+  },
+  "raw": {
+   "env_solo": [
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 642,
+     "steps_per_s": 42.8,
+     "step_us": {
+      "n": 642,
+      "mean": 19938.648953271015,
+      "p50": 19771.692,
+      "p95": 24163.73,
+      "p99": 25509.409,
+      "max": 25738.965
+     },
+     "render_call_us": {
+      "n": 1290,
+      "mean": 3099.998389147279,
+      "p50": 3079.262,
+      "p95": 5964.732,
+      "p99": 6483.052,
+      "max": 7751.372
+     },
+     "sim_step_per_envstep_us": {
+      "n": 642,
+      "mean": 3339.452285046728,
+      "p50": 3335.353,
+      "p95": 3458.372,
+      "p99": 3765.791,
+      "max": 5110.075
+     },
+     "renders_per_step_mean": 1.9968847352024923
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 637,
+     "steps_per_s": 42.46666666666667,
+     "step_us": {
+      "n": 637,
+      "mean": 20041.516728414437,
+      "p50": 19913.111,
+      "p95": 24852.591,
+      "p99": 25485.481,
+      "max": 27575.418
+     },
+     "render_call_us": {
+      "n": 1280,
+      "mean": 3203.6935500000022,
+      "p50": 3123.935,
+      "p95": 5992.396,
+      "p99": 6513.168,
+      "max": 7916.552
+     },
+     "sim_step_per_envstep_us": {
+      "n": 637,
+      "mean": 3266.3957095761352,
+      "p50": 3257.824,
+      "p95": 3362.359,
+      "p99": 4026.945,
+      "max": 4624.214
+     },
+     "renders_per_step_mean": 1.9968602825745683
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 609,
+     "steps_per_s": 40.6,
+     "step_us": {
+      "n": 609,
+      "mean": 21030.585663382597,
+      "p50": 20931.03,
+      "p95": 25236.451,
+      "p99": 25643.59,
+      "max": 29020.354
+     },
+     "render_call_us": {
+      "n": 1224,
+      "mean": 3638.148557189546,
+      "p50": 3435.047,
+      "p95": 6011.444,
+      "p99": 6404.507,
+      "max": 10435.231
+     },
+     "sim_step_per_envstep_us": {
+      "n": 609,
+      "mean": 3326.7654663382577,
+      "p50": 3320.913,
+      "p95": 3420.366,
+      "p99": 3807.848,
+      "max": 4582.447
+     },
+     "renders_per_step_mean": 1.9967159277504105
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 613,
+     "steps_per_s": 40.86666666666667,
+     "step_us": {
+      "n": 613,
+      "mean": 20870.197197389873,
+      "p50": 20535.128,
+      "p95": 24906.648,
+      "p99": 25413.577,
+      "max": 26025.72
+     },
+     "render_call_us": {
+      "n": 1232,
+      "mean": 3424.556645292211,
+      "p50": 3243.354,
+      "p95": 6018.046,
+      "p99": 6608.725,
+      "max": 6988.705
+     },
+     "sim_step_per_envstep_us": {
+      "n": 613,
+      "mean": 3326.0478091353966,
+      "p50": 3329.021,
+      "p95": 3436.676,
+      "p99": 3666.348,
+      "max": 4191.175
+     },
+     "renders_per_step_mean": 1.99673735725938
+    }
+   ],
+   "env_cpuctl": [
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 617,
+     "steps_per_s": 41.13333333333333,
+     "step_us": {
+      "n": 617,
+      "mean": 20693.633794165333,
+      "p50": 20529.012,
+      "p95": 25369.442,
+      "p99": 25551.964,
+      "max": 26541.389
+     },
+     "render_call_us": {
+      "n": 1239,
+      "mean": 3582.1541945116965,
+      "p50": 3282.127,
+      "p95": 6226.0,
+      "p99": 7046.824,
+      "max": 8968.446
+     },
+     "sim_step_per_envstep_us": {
+      "n": 617,
+      "mean": 3266.2098038897884,
+      "p50": 3256.235,
+      "p95": 3390.582,
+      "p99": 3716.133,
+      "max": 5153.452
+     },
+     "renders_per_step_mean": 1.9967585089141004
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 604,
+     "steps_per_s": 40.266666666666666,
+     "step_us": {
+      "n": 604,
+      "mean": 21157.085306291418,
+      "p50": 21605.469,
+      "p95": 25363.039,
+      "p99": 25571.341,
+      "max": 26460.6
+     },
+     "render_call_us": {
+      "n": 1214,
+      "mean": 3744.036026359145,
+      "p50": 3440.895,
+      "p95": 6669.04,
+      "p99": 6870.059,
+      "max": 9368.655
+     },
+     "sim_step_per_envstep_us": {
+      "n": 604,
+      "mean": 3293.008043046358,
+      "p50": 3293.74,
+      "p95": 3392.53,
+      "p99": 3793.467,
+      "max": 4597.494
+     },
+     "renders_per_step_mean": 1.9966887417218544
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 591,
+     "steps_per_s": 39.4,
+     "step_us": {
+      "n": 591,
+      "mean": 21576.824150592205,
+      "p50": 22171.931,
+      "p95": 25388.507,
+      "p99": 25624.689,
+      "max": 25759.643
+     },
+     "render_call_us": {
+      "n": 1187,
+      "mean": 3924.3682131423766,
+      "p50": 4068.584,
+      "p95": 6027.659,
+      "p99": 6541.527,
+      "max": 7248.93
+     },
+     "sim_step_per_envstep_us": {
+      "n": 591,
+      "mean": 3315.851079526229,
+      "p50": 3312.135,
+      "p95": 3404.371,
+      "p99": 3812.696,
+      "max": 4709.989
+     },
+     "renders_per_step_mean": 1.996615905245347
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 611,
+     "steps_per_s": 40.733333333333334,
+     "step_us": {
+      "n": 611,
+      "mean": 20916.91204582654,
+      "p50": 20437.425,
+      "p95": 25371.852,
+      "p99": 25620.761,
+      "max": 25939.284
+     },
+     "render_call_us": {
+      "n": 1226,
+      "mean": 3462.904671288741,
+      "p50": 3265.186,
+      "p95": 5971.704,
+      "p99": 6657.843,
+      "max": 7143.686
+     },
+     "sim_step_per_envstep_us": {
+      "n": 611,
+      "mean": 3316.9824762684107,
+      "p50": 3316.328,
+      "p95": 3417.751,
+      "p99": 3641.919,
+      "max": 4220.722
+     },
+     "renders_per_step_mean": 1.9967266775777415
+    },
+    {
+     "role": "spin"
+    }
+   ],
+   "policy_solo": [
+    {
+     "role": "policy",
+     "model": "resnet50",
+     "batch": 16,
+     "duty": 1.0,
+     "infer_us": {
+      "n": 7232,
+      "mean": 2072.9659019634987,
+      "p50": 2069.724,
+      "p95": 2089.847,
+      "p99": 2107.246,
+      "max": 4242.917
+     },
+     "infer_per_s": 482.1333333333333
+    }
+   ],
+   "both": [
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 502,
+     "steps_per_s": 33.46666666666667,
+     "step_us": {
+      "n": 502,
+      "mean": 25427.235527888482,
+      "p50": 25236.865,
+      "p95": 28852.942,
+      "p99": 31441.017,
+      "max": 37022.632
+     },
+     "render_call_us": {
+      "n": 1009,
+      "mean": 5916.201834489596,
+      "p50": 5742.424,
+      "p95": 8615.876,
+      "p99": 9846.616,
+      "max": 15493.952
+     },
+     "sim_step_per_envstep_us": {
+      "n": 502,
+      "mean": 3315.986462151392,
+      "p50": 3289.235,
+      "p95": 3486.436,
+      "p99": 4061.157,
+      "max": 5114.945
+     },
+     "renders_per_step_mean": 1.99601593625498
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 507,
+     "steps_per_s": 33.8,
+     "step_us": {
+      "n": 507,
+      "mean": 25106.33706903353,
+      "p50": 24754.414,
+      "p95": 30587.029,
+      "p99": 33849.71,
+      "max": 37043.904
+     },
+     "render_call_us": {
+      "n": 1022,
+      "mean": 5822.065372798434,
+      "p50": 5465.19,
+      "p95": 9372.982,
+      "p99": 10269.008,
+      "max": 11159.98
+     },
+     "sim_step_per_envstep_us": {
+      "n": 507,
+      "mean": 3226.804581854043,
+      "p50": 3205.067,
+      "p95": 3374.503,
+      "p99": 4004.259,
+      "max": 4528.162
+     },
+     "renders_per_step_mean": 2.0
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 480,
+     "steps_per_s": 32.0,
+     "step_us": {
+      "n": 480,
+      "mean": 26638.685122916657,
+      "p50": 27120.71,
+      "p95": 29914.504,
+      "p99": 31680.314,
+      "max": 34558.877
+     },
+     "render_call_us": {
+      "n": 967,
+      "mean": 6438.0954374353705,
+      "p50": 6588.641,
+      "p95": 9326.379,
+      "p99": 10153.643,
+      "max": 12239.676
+     },
+     "sim_step_per_envstep_us": {
+      "n": 480,
+      "mean": 3324.744956249998,
+      "p50": 3307.611,
+      "p95": 3412.734,
+      "p99": 4130.44,
+      "max": 4630.812
+     },
+     "renders_per_step_mean": 2.0
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 506,
+     "steps_per_s": 33.733333333333334,
+     "step_us": {
+      "n": 506,
+      "mean": 25160.3041956522,
+      "p50": 24990.838,
+      "p95": 29000.649,
+      "p99": 30955.873,
+      "max": 33653.557
+     },
+     "render_call_us": {
+      "n": 1020,
+      "mean": 5649.816504901958,
+      "p50": 5554.05,
+      "p95": 8504.049,
+      "p99": 9694.327,
+      "max": 17352.096
+     },
+     "sim_step_per_envstep_us": {
+      "n": 506,
+      "mean": 3297.8519980237156,
+      "p50": 3292.284,
+      "p95": 3394.38,
+      "p99": 4061.725,
+      "max": 4133.559
+     },
+     "renders_per_step_mean": 2.0
+    },
+    {
+     "role": "policy",
+     "model": "resnet50",
+     "batch": 16,
+     "duty": 1.0,
+     "infer_us": {
+      "n": 4539,
+      "mean": 3303.290417052207,
+      "p50": 3203.004,
+      "p95": 5172.934,
+      "p99": 6334.649,
+      "max": 7339.51
+     },
+     "infer_per_s": 302.6
+    }
+   ],
+   "seq": [
+    {
+     "role": "seq",
+     "model": "resnet50",
+     "batch": 16,
+     "cycle_us": {
+      "n": 710,
+      "mean": 18576.01472676056,
+      "p50": 18470.499,
+      "p95": 19208.823,
+      "p99": 19792.486,
+      "max": 24045.37
+     },
+     "env_step_us": {
+      "n": 710,
+      "mean": 16216.845502816877,
+      "p50": 16115.08,
+      "p95": 16880.848,
+      "p99": 17418.802,
+      "max": 21681.527
+     },
+     "infer_us": {
+      "n": 710,
+      "mean": 2359.169223943663,
+      "p50": 2347.076,
+      "p95": 2407.457,
+      "p99": 2473.115,
+      "max": 4187.988
+     },
+     "cycles_per_s": 47.333333333333336
+    }
+   ]
+  }
+ },
+ {
+  "config": {
+   "envs": 4,
+   "res": 128,
+   "model": "vit_b_16",
+   "batch": 16,
+   "duty": 1.0
+  },
+  "env_solo": {
+   "steps_per_s_total": 166.73333333333335,
+   "step_us_mean": 20470.23713561448,
+   "render_call_us_mean": 3341.5992854072592,
+   "render_call_us_p99": 6502.362999999999,
+   "renders_per_step": 1.998878359890552,
+   "sim_step_us_mean": 3314.6653175241295
+  },
+  "policy_solo": {
+   "infer_us_mean": 16826.880556053795,
+   "infer_per_s": 59.46666666666667
+  },
+  "env_with_policy": {
+   "steps_per_s_total": 120.13333333333333,
+   "step_us_mean": 28329.988102118143,
+   "render_call_us_mean": 7275.3565453212905,
+   "render_call_us_p99": 10919.575499999999
+  },
+  "env_with_cpu_spinner": {
+   "steps_per_s_total": 161.53333333333336,
+   "step_us_mean": 21086.113824218875,
+   "render_call_us_mean": 3678.36577632549,
+   "render_call_us_p99": 6779.06325
+  },
+  "clocks": {
+   "env_solo": {
+    "sm_mhz_mean": 1980.0,
+    "sm_mhz_min": 1980.0,
+    "power_w_mean": 132.78600000000003,
+    "n": 60
+   },
+   "env_cpuctl": {
+    "sm_mhz_mean": 1980.0,
+    "sm_mhz_min": 1980.0,
+    "power_w_mean": 133.15183333333326,
+    "n": 60
+   },
+   "pol_solo": {
+    "sm_mhz_mean": 1980.0,
+    "sm_mhz_min": 1980.0,
+    "power_w_mean": 617.8164999999998,
+    "n": 60
+   },
+   "both": {
+    "sm_mhz_mean": 1980.0,
+    "sm_mhz_min": 1980.0,
+    "power_w_mean": 419.2466666666666,
+    "n": 60
+   }
+  },
+  "policy_with_envs": {
+   "infer_us_mean": 28698.536776290595,
+   "infer_per_s": 34.86666666666667
+  },
+  "derived": {
+   "render_call_inflation_x": 2.1772079546140444,
+   "render_call_p99_inflation_x": 1.6793241933740088,
+   "env_step_inflation_x": 1.3839599372705425,
+   "render_wait_fraction_of_env_step": 0.27755402619871244,
+   "env_throughput_retained": 0.7205117952818871,
+   "policy_slowdown_x": 1.705517352470048
+  },
+  "sequential_loop_1env": {
+   "cycle_us_mean": 33677.98683673471,
+   "env_step_us_mean": 16610.74930612244,
+   "infer_us_mean": 17067.23753061225,
+   "env_solo_step_us_mean": 19696.72751073617,
+   "cycles_per_s": 26.133333333333333
+  },
+  "raw": {
+   "env_solo": [
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 642,
+     "steps_per_s": 42.8,
+     "step_us": {
+      "n": 642,
+      "mean": 19938.648953271015,
+      "p50": 19771.692,
+      "p95": 24163.73,
+      "p99": 25509.409,
+      "max": 25738.965
+     },
+     "render_call_us": {
+      "n": 1290,
+      "mean": 3099.998389147279,
+      "p50": 3079.262,
+      "p95": 5964.732,
+      "p99": 6483.052,
+      "max": 7751.372
+     },
+     "sim_step_per_envstep_us": {
+      "n": 642,
+      "mean": 3339.452285046728,
+      "p50": 3335.353,
+      "p95": 3458.372,
+      "p99": 3765.791,
+      "max": 5110.075
+     },
+     "renders_per_step_mean": 1.9968847352024923
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 637,
+     "steps_per_s": 42.46666666666667,
+     "step_us": {
+      "n": 637,
+      "mean": 20041.516728414437,
+      "p50": 19913.111,
+      "p95": 24852.591,
+      "p99": 25485.481,
+      "max": 27575.418
+     },
+     "render_call_us": {
+      "n": 1280,
+      "mean": 3203.6935500000022,
+      "p50": 3123.935,
+      "p95": 5992.396,
+      "p99": 6513.168,
+      "max": 7916.552
+     },
+     "sim_step_per_envstep_us": {
+      "n": 637,
+      "mean": 3266.3957095761352,
+      "p50": 3257.824,
+      "p95": 3362.359,
+      "p99": 4026.945,
+      "max": 4624.214
+     },
+     "renders_per_step_mean": 1.9968602825745683
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 609,
+     "steps_per_s": 40.6,
+     "step_us": {
+      "n": 609,
+      "mean": 21030.585663382597,
+      "p50": 20931.03,
+      "p95": 25236.451,
+      "p99": 25643.59,
+      "max": 29020.354
+     },
+     "render_call_us": {
+      "n": 1224,
+      "mean": 3638.148557189546,
+      "p50": 3435.047,
+      "p95": 6011.444,
+      "p99": 6404.507,
+      "max": 10435.231
+     },
+     "sim_step_per_envstep_us": {
+      "n": 609,
+      "mean": 3326.7654663382577,
+      "p50": 3320.913,
+      "p95": 3420.366,
+      "p99": 3807.848,
+      "max": 4582.447
+     },
+     "renders_per_step_mean": 1.9967159277504105
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 613,
+     "steps_per_s": 40.86666666666667,
+     "step_us": {
+      "n": 613,
+      "mean": 20870.197197389873,
+      "p50": 20535.128,
+      "p95": 24906.648,
+      "p99": 25413.577,
+      "max": 26025.72
+     },
+     "render_call_us": {
+      "n": 1232,
+      "mean": 3424.556645292211,
+      "p50": 3243.354,
+      "p95": 6018.046,
+      "p99": 6608.725,
+      "max": 6988.705
+     },
+     "sim_step_per_envstep_us": {
+      "n": 613,
+      "mean": 3326.0478091353966,
+      "p50": 3329.021,
+      "p95": 3436.676,
+      "p99": 3666.348,
+      "max": 4191.175
+     },
+     "renders_per_step_mean": 1.99673735725938
+    }
+   ],
+   "env_cpuctl": [
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 617,
+     "steps_per_s": 41.13333333333333,
+     "step_us": {
+      "n": 617,
+      "mean": 20693.633794165333,
+      "p50": 20529.012,
+      "p95": 25369.442,
+      "p99": 25551.964,
+      "max": 26541.389
+     },
+     "render_call_us": {
+      "n": 1239,
+      "mean": 3582.1541945116965,
+      "p50": 3282.127,
+      "p95": 6226.0,
+      "p99": 7046.824,
+      "max": 8968.446
+     },
+     "sim_step_per_envstep_us": {
+      "n": 617,
+      "mean": 3266.2098038897884,
+      "p50": 3256.235,
+      "p95": 3390.582,
+      "p99": 3716.133,
+      "max": 5153.452
+     },
+     "renders_per_step_mean": 1.9967585089141004
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 604,
+     "steps_per_s": 40.266666666666666,
+     "step_us": {
+      "n": 604,
+      "mean": 21157.085306291418,
+      "p50": 21605.469,
+      "p95": 25363.039,
+      "p99": 25571.341,
+      "max": 26460.6
+     },
+     "render_call_us": {
+      "n": 1214,
+      "mean": 3744.036026359145,
+      "p50": 3440.895,
+      "p95": 6669.04,
+      "p99": 6870.059,
+      "max": 9368.655
+     },
+     "sim_step_per_envstep_us": {
+      "n": 604,
+      "mean": 3293.008043046358,
+      "p50": 3293.74,
+      "p95": 3392.53,
+      "p99": 3793.467,
+      "max": 4597.494
+     },
+     "renders_per_step_mean": 1.9966887417218544
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 591,
+     "steps_per_s": 39.4,
+     "step_us": {
+      "n": 591,
+      "mean": 21576.824150592205,
+      "p50": 22171.931,
+      "p95": 25388.507,
+      "p99": 25624.689,
+      "max": 25759.643
+     },
+     "render_call_us": {
+      "n": 1187,
+      "mean": 3924.3682131423766,
+      "p50": 4068.584,
+      "p95": 6027.659,
+      "p99": 6541.527,
+      "max": 7248.93
+     },
+     "sim_step_per_envstep_us": {
+      "n": 591,
+      "mean": 3315.851079526229,
+      "p50": 3312.135,
+      "p95": 3404.371,
+      "p99": 3812.696,
+      "max": 4709.989
+     },
+     "renders_per_step_mean": 1.996615905245347
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 611,
+     "steps_per_s": 40.733333333333334,
+     "step_us": {
+      "n": 611,
+      "mean": 20916.91204582654,
+      "p50": 20437.425,
+      "p95": 25371.852,
+      "p99": 25620.761,
+      "max": 25939.284
+     },
+     "render_call_us": {
+      "n": 1226,
+      "mean": 3462.904671288741,
+      "p50": 3265.186,
+      "p95": 5971.704,
+      "p99": 6657.843,
+      "max": 7143.686
+     },
+     "sim_step_per_envstep_us": {
+      "n": 611,
+      "mean": 3316.9824762684107,
+      "p50": 3316.328,
+      "p95": 3417.751,
+      "p99": 3641.919,
+      "max": 4220.722
+     },
+     "renders_per_step_mean": 1.9967266775777415
+    },
+    {
+     "role": "spin"
+    }
+   ],
+   "policy_solo": [
+    {
+     "role": "policy",
+     "model": "vit_b_16",
+     "batch": 16,
+     "duty": 1.0,
+     "infer_us": {
+      "n": 892,
+      "mean": 16826.880556053795,
+      "p50": 16846.607,
+      "p95": 16859.768,
+      "p99": 16938.101,
+      "max": 17801.723
+     },
+     "infer_per_s": 59.46666666666667
+    }
+   ],
+   "both": [
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 449,
+     "steps_per_s": 29.933333333333334,
+     "step_us": {
+      "n": 449,
+      "mean": 28385.11808908687,
+      "p50": 29486.698,
+      "p95": 31945.763,
+      "p99": 33525.283,
+      "max": 35276.065
+     },
+     "render_call_us": {
+      "n": 906,
+      "mean": 7396.2498631346525,
+      "p50": 7406.075,
+      "p95": 10266.265,
+      "p99": 10868.876,
+      "max": 19708.841
+     },
+     "sim_step_per_envstep_us": {
+      "n": 449,
+      "mean": 3262.466180400893,
+      "p50": 3242.979,
+      "p95": 3423.256,
+      "p99": 4004.382,
+      "max": 5071.683
+     },
+     "renders_per_step_mean": 2.0
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 456,
+     "steps_per_s": 30.4,
+     "step_us": {
+      "n": 456,
+      "mean": 28009.284017543872,
+      "p50": 28790.214,
+      "p95": 32325.764,
+      "p99": 34499.733,
+      "max": 37145.901
+     },
+     "render_call_us": {
+      "n": 919,
+      "mean": 7165.510035908603,
+      "p50": 7036.035,
+      "p95": 11057.449,
+      "p99": 11258.681,
+      "max": 15713.804
+     },
+     "sim_step_per_envstep_us": {
+      "n": 456,
+      "mean": 3299.7676885964916,
+      "p50": 3297.759,
+      "p95": 3434.936,
+      "p99": 4059.65,
+      "max": 4537.123
+     },
+     "renders_per_step_mean": 1.9978070175438596
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 436,
+     "steps_per_s": 29.066666666666666,
+     "step_us": {
+      "n": 436,
+      "mean": 29288.693405963306,
+      "p50": 29807.467,
+      "p95": 32669.591,
+      "p99": 34505.018,
+      "max": 37256.333
+     },
+     "render_call_us": {
+      "n": 878,
+      "mean": 7742.73214123006,
+      "p50": 7771.139,
+      "p95": 10910.036,
+      "p99": 10970.776,
+      "max": 12359.724
+     },
+     "sim_step_per_envstep_us": {
+      "n": 436,
+      "mean": 3335.570981651378,
+      "p50": 3332.867,
+      "p95": 3431.513,
+      "p99": 3817.238,
+      "max": 4540.693
+     },
+     "renders_per_step_mean": 1.9977064220183487
+    },
+    {
+     "role": "env",
+     "egl_index": 0,
+     "gpu_bus": "00000000:DC:00.0",
+     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "res": 128,
+     "steps": 461,
+     "steps_per_s": 30.733333333333334,
+     "step_us": {
+      "n": 461,
+      "mean": 27636.856895878525,
+      "p50": 27910.916,
+      "p95": 31569.301,
+      "p99": 32925.601,
+      "max": 36157.762
+     },
+     "render_call_us": {
+      "n": 929,
+      "mean": 6796.934141011848,
+      "p50": 6726.17,
+      "p95": 9655.852,
+      "p99": 10579.969,
+      "max": 14337.04
+     },
+     "sim_step_per_envstep_us": {
+      "n": 461,
+      "mean": 3279.7224251626876,
+      "p50": 3283.579,
+      "p95": 3369.715,
+      "p99": 3638.354,
+      "max": 4356.379
+     },
+     "renders_per_step_mean": 2.0
+    },
+    {
+     "role": "policy",
+     "model": "vit_b_16",
+     "batch": 16,
+     "duty": 1.0,
+     "infer_us": {
+      "n": 523,
+      "mean": 28698.536776290595,
+      "p50": 29752.076,
+      "p95": 33792.666,
+      "p99": 37748.556,
+      "max": 44944.739
+     },
+     "infer_per_s": 34.86666666666667
+    }
+   ],
+   "seq": [
+    {
+     "role": "seq",
+     "model": "vit_b_16",
+     "batch": 16,
+     "cycle_us": {
+      "n": 392,
+      "mean": 33677.98683673471,
+      "p50": 33802.451,
+      "p95": 34163.521,
+      "p99": 34853.925,
+      "max": 38954.745
+     },
+     "env_step_us": {
+      "n": 392,
+      "mean": 16610.74930612244,
+      "p50": 16740.173,
+      "p95": 17102.546,
+      "p99": 17785.264,
+      "max": 21895.956
+     },
+     "infer_us": {
+      "n": 392,
+      "mean": 17067.23753061225,
+      "p50": 17065.782,
+      "p95": 17078.728,
+      "p99": 17126.672,
+      "max": 17492.59
+     },
+     "cycles_per_s": 26.133333333333333
+    }
+   ]
+  }
+ }
+]

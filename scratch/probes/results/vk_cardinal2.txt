@@ -1,0 +1,30 @@
+ COMPLETED   00:01:43 
+HOST c0818.ten.osc.edu ARCH sm_90
+NVIDIA H100, 580.95.05
+---- 1 gfx alone
+RESULT g1 vk-gfx 1920x1080 iters=200 frames_per_s=136.7 lat_mean_us=7314 lat_max_us=39783
+---- 2 hb spv QF2 alone
+RESULT h2 vk-hb-spv qf=2 q=0 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=241014102
+---- 3 hb cubin QF2 alone
+RESULT h3 vk-hb-cubin qf=2 q=0 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=415045211
+---- 3b hb cubin QF0.q1 alone
+RESULT h3b vk-hb-cubin qf=0 q=1 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=405842852
+---- 4 gfx(QF0.q0) + hb spv QF2.q0 same device
+RESULT s4 vk-hb-spv qf=2 q=0 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=243353892
+RESULT s4 vk-gfx 1920x1080 iters=200 frames_per_s=139.6 lat_mean_us=7162 lat_max_us=39804
+---- 5 gfx(QF0.q0) + hb spv QF0.q1 same device
+RESULT s5 vk-hb-spv qf=0 q=1 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=237417754
+RESULT s5 vk-gfx 1920x1080 iters=200 frames_per_s=0.2 lat_mean_us=4008085 lat_max_us=4008085
+---- 6 gfx(QF0.q0) + hb CUBIN(NVX) QF2.q0 same device
+RESULT s6 vk-gfx 1920x1080 iters=200 frames_per_s=137.6 lat_mean_us=7270 lat_max_us=39812
+RESULT s6 vk-hb-cubin qf=2 q=0 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=412181120
+---- 7 gfx(QF0.q0) + hb CUBIN(NVX) QF0.q1 same device
+RESULT s7 vk-hb-cubin qf=0 q=1 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=405110633
+RESULT s7 vk-gfx 1920x1080 iters=200 frames_per_s=0.2 lat_mean_us=4008097 lat_max_us=4008097
+---- 8 gfx proc + hb spv proc, SEPARATE processes (control)
+RESULT p8h vk-hb-spv qf=2 q=0 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=242927423
+RESULT p8g vk-gfx 1920x1080 iters=200 frames_per_s=0.2 lat_mean_us=4008041 lat_max_us=4008041
+---- 9 gfx proc + hb CUBIN proc, SEPARATE processes (control)
+RESULT p9g vk-gfx 1920x1080 iters=200 frames_per_s=0.2 lat_mean_us=4041213 lat_max_us=4041213
+RESULT p9h vk-hb-cubin qf=2 q=0 wg=4 gaps=0 stalled_frac=0.0000 max_gap_us=0 median_gap_us=0 loop_iters=408943336
+DONE
